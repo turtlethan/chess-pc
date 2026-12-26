@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Chess.com on Windows | Chess.pc</title>
+<meta name="description" content="Play Chess.com in its own Windows app, with your music in the top bar, daily quests, Discord status and Daily game alerts. Free and unofficial.">
+<meta property="og:title" content="Play Chess.com on Windows | Chess.pc">
+<meta property="og:site_name" content="Chess.pc">
+<meta property="og:description" content="Chess.com in its own Windows app, with your music in the top bar, daily quests, a turtle race and turtles when you win. Free and unofficial.">
+<link rel="canonical" href="https://turtlethan.github.io/chess-pc/">
+<meta property="og:url" content="https://turtlethan.github.io/chess-pc/">
+<meta property="og:image" content="https://turtlethan.github.io/chess-pc/icon.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#242622">
+<link rel="icon" href="icon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Chess.pc","operatingSystem":"Windows 10, Windows 11","applicationCategory":"GameApplication","softwareVersion":"1.1","author":{"@type":"Person","name":"turtlethan"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+:root{--bg:#242622;--deep:#1a1c19;--panel:#2f322d;--line:#41453e;--text:#eef0e9;--dim:#b0b5a8;--green:#7fb557;--green-lo:#527c36;--sq-l:#dde2cd;--sq-d:#66915a;
+--head:ui-rounded,"SF Pro Rounded","Nunito",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 40px);margin:auto}
+h1,h2,h3{font-family:var(--head);line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(2.5rem,5.4vw,4.1rem);font-weight:800}
+h2{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800}
+h3{font-size:1.3rem;font-weight:700}
+p{color:var(--dim);text-wrap:pretty}
+nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.brand{display:flex;align-items:center;gap:10px;font:800 1.2rem var(--head);text-decoration:none}
+.brand img{width:38px;height:38px}
+nav a:last-child{color:var(--dim);text-decoration:none;font-weight:600;padding:8px 0}
+nav a:last-child:hover{color:var(--text)}
+.btn{display:inline-block;background:var(--green);color:#14200c;font:800 1.2rem var(--head);text-decoration:none;padding:16px 30px;border-radius:12px;box-shadow:0 5px 0 var(--green-lo);transition:transform .1s,box-shadow .1s,background .15s}
+.btn:hover{background:#90c568}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--green-lo)}
+:focus-visible{outline:3px solid var(--sq-l);outline-offset:4px;border-radius:8px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:56px;align-items:center;padding:44px 0 96px}
+.hero p{font-size:1.18rem;margin:22px 0 32px;max-width:32em}
+.hero small{display:block;margin-top:22px;color:var(--dim);font-size:.92rem}
+/* app window */
+.win{background:var(--deep);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 70px #0008;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) 148px;gap:16px}
+.dots{grid-column:1/-1;display:flex;gap:8px;margin:-4px 0 -2px}
+.dots{align-items:center;min-width:0}.menu,.caps{flex:none;height:10px;fill:none;stroke:#dfe1d8;stroke-width:1}.menu{width:14px}.caps{width:74px;margin-left:12px}
+.player{margin-left:auto;display:flex;align-items:center;gap:8px;min-width:0;font:500 11px/1 ui-monospace,"SF Mono",Menlo,monospace;color:#9da196;white-space:nowrap}
+.player b{color:#f3f4ee;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;line-height:1.4}
+.cover{width:22px;height:22px;flex:none;border-radius:4px;background:radial-gradient(circle at 68% 32%,#f6d98b 0 18%,transparent 19%),linear-gradient(160deg,#35506e 0 55%,#7fb557 56%)}
+.bars{display:flex;gap:2px;height:12px;align-items:center}.bars u{width:3px;height:100%;border-radius:1px;background:#e9ebe3;animation:b 1s ease-in-out infinite}
+.bars u:nth-child(2){animation-duration:1.2s;animation-delay:-.5s}.bars u:nth-child(3){animation-duration:.85s;animation-delay:-.2s}.bars u:nth-child(4){animation-duration:1.1s;animation-delay:-.8s}
+@keyframes b{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.player svg{width:44px;height:11px;fill:#dfe1d8;flex:none}
+.demo{background:var(--deep);border-radius:12px;padding:14px 16px;margin-top:20px}
+.demo .player{margin:0;font-size:13px}.demo .cover{width:30px;height:30px}
+.status{display:flex;gap:14px;align-items:center;font-size:.92rem;line-height:1.4}.status img{width:52px}.status b{display:block}.status span{color:var(--dim)}
+.swim{display:flex;gap:16px;align-items:center;overflow:hidden;background:#24404a}
+.uses{display:inline-block;padding:6px 9px;border-radius:5px;background:#81b64c;color:#1d2a10;font-size:13px;line-height:1}
+.board{position:relative;aspect-ratio:1;border-radius:6px;overflow:hidden;background:conic-gradient(var(--sq-d) 25%,var(--sq-l) 0 50%,var(--sq-d) 0 75%,var(--sq-l) 0) 0 0/25% 25%;container-type:inline-size}
+.pc{position:absolute;width:12.5%;height:12.5%;display:grid;place-items:center;font:10.4cqw/1 "Apple Symbols","Segoe UI Symbol","Noto Sans Symbols 2",sans-serif;transition:transform .32s cubic-bezier(.3,.7,.3,1),opacity .2s;will-change:transform;user-select:none}
+.w{color:#fbfbf5;-webkit-text-stroke:.35cqw #3a4034;paint-order:stroke fill}
+.b{color:#2b2f29}
+.hl{position:absolute;width:12.5%;height:12.5%;background:#f0d55a80}
+.side{display:flex;flex-direction:column;min-width:0;font-size:.86rem}
+.side b{font:700 .98rem var(--head)}
+.side span{color:var(--dim)}
+.moves{flex:1;margin:12px 0;padding:0;list-style:none;overflow:hidden;position:relative;min-height:0}
+.moves ol{position:absolute;bottom:0;left:0;right:0;list-style:none;padding:0;font-variant-numeric:tabular-nums}
+.moves li{display:grid;grid-template-columns:24px 1fr 1fr;padding:3px 0;color:var(--text)}
+.moves li i{color:var(--dim);font-style:normal}
+.full{background:var(--deep);border:1px solid var(--line);border-radius:6px;overflow:hidden;aspect-ratio:16/10;display:flex;flex-direction:column}.full .dots{margin:0;padding:9px 12px;background:#141613}.fill{flex:1;display:grid;place-items:center;min-height:0;background:var(--bg)}.mini{height:88%;aspect-ratio:1;border-radius:4px;background:var(--sq-l) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M1 .5h8M0 1.5h8M1 2.5h8M0 3.5h8M1 4.5h8M0 5.5h8M1 6.5h8M0 7.5h8' stroke='%2366915a' stroke-dasharray='1'/%3E%3C/svg%3E")}
+/* feature rows */
+section{padding:88px 0}
+.alt{background:var(--deep)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.row p{margin-top:16px;max-width:34em}
+.trio>*{min-width:0}
+.trio{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;margin-top:44px}
+.card{background:var(--panel);border-radius:16px;padding:28px}
+.card p{margin-top:10px}
+.card.tall{grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;gap:36px}
+.note{display:flex;gap:14px;align-items:center;background:#e9ece2;color:#20231d;border-radius:16px;padding:14px 16px;max-width:380px;box-shadow:0 14px 34px #0006}
+.note img{width:42px}
+.note b{display:block;font-size:.98rem}.note div{font-size:.92rem;line-height:1.35}
+.get{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:start}
+.get .btn{margin-top:28px}
+.steps{list-style:none;padding:0;counter-reset:s;display:grid;gap:20px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:16px;color:var(--dim)}
+.steps li::before{content:counter(s);width:40px;height:40px;border-radius:8px;display:grid;place-items:center;font:800 1.05rem var(--head);background:var(--sq-d);color:#fff}
+.steps li:nth-child(even)::before{background:var(--sq-l);color:#2b2f29}
+.steps b{color:var(--text)}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:.92rem}
+footer p{max-width:62em}
+.wide{grid-column:1/-1}
+@media(max-width:1100px){.win .by{display:none}}
+@media(max-width:860px){.hero,.row,.get{grid-template-columns:minmax(0,1fr);gap:40px}.hero{padding:24px 0 64px}.trio{grid-template-columns:minmax(0,1fr)}section{padding:64px 0}}
+@media(max-width:520px){.player .by,.win .tm,.full .tm,.full .by,.demo .bars,.demo .of{display:none}.demo{padding:12px}.demo .player{font-size:11px;gap:7px}.demo .cover{width:26px;height:26px}.win{grid-template-columns:minmax(0,1fr);padding:12px}.moves{display:none}.side{flex-direction:row;justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pc{transition:none}.bars u{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><a class="brand" href="#"><img src="icon.png" alt="">Chess.pc</a><a href="#download">Download</a></nav>
+  <header class="hero">
+    <div>
+      <h1>Your board, in its own window.</h1>
+      <p>Chess.pc is a free Windows app for playing on Chess.com. No tabs and no address bar, just the game, with your music along the top.</p>
+      <a class="btn" href="downloads/Chess.pc-Setup.exe" download>Download for Windows</a>
+      <small>Unofficial and not made by Chess.com. Needs Windows 10 or 11. On a Mac? <a href="https://turtlethan.github.io/chess-mac/">Get Chess.mac</a>.</small>
+    </div>
+    <div class="win" role="img" aria-label="A chess board replaying Morphy's Opera Game from 1858">
+      <div class="dots" aria-hidden="true"><svg class="menu" viewBox="0 0 14 10"><path d="M0 1h14M0 5h14M0 9h14"/></svg><div class="player"><span class="cover"></span><span class="bars"><u></u><u></u><u></u><u></u></span><b>Bohemian Rhapsody</b><span class="by">&middot; Queen</span><span class="tm">00:14<span class="of"> / 05:55</span></span><svg viewBox="0 0 44 11"><path d="M6 0v11L0 5.500zM12 0v11L6 5.500zM19 0h2.500v11H19zM23.500 0H26v11h-2.500zM32 0v11l6-5.500zM38 0v11l6-5.500z"/></svg></div><svg class="caps" viewBox="0 0 74 10"><path d="M0 5h10M32.500.5h9v9h-9zM64 .5l9 9M73 .5l-9 9"/></svg></div>
+      <div class="board" id="board"></div>
+      <div class="side"><div><b>The Opera Game</b><br><span>Paris, 1858</span></div><div class="moves"><ol id="moves"></ol></div><span id="status">White to move</span></div>
+    </div>
+  </header>
+</div>
+
+<section class="alt"><div class="wrap row">
+  <div><h2>Full screen, with nothing missing</h2>
+  <p>Press F11 and the game fills your screen. The song, the menu and the window buttons stay in the bar along the top, so you never have to leave full screen to skip a track.</p></div>
+  <div class="full" aria-hidden="true"><div class="dots"><svg class="menu" viewBox="0 0 14 10"><path d="M0 1h14M0 5h14M0 9h14"/></svg><div class="player"><span class="cover"></span><span class="bars"><u></u><u></u><u></u><u></u></span><b>Bohemian Rhapsody</b><span class="by">&middot; Queen</span><span class="tm">00:14<span class="of"> / 05:55</span></span><svg viewBox="0 0 44 11"><path d="M6 0v11L0 5.500zM12 0v11L6 5.500zM19 0h2.500v11H19zM23.500 0H26v11h-2.500zM32 0v11l6-5.500zM38 0v11l6-5.500z"/></svg></div><svg class="caps" viewBox="0 0 74 10"><path d="M0 5h10M32.500.5h9v9h-9zM64 .5l9 9M73 .5l-9 9"/></svg></div><div class="fill"><div class="mini"></div></div></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Built for quick games and slow ones</h2>
+  <div class="trio">
+    <div class="card tall"><div><h3>Know when it's your move</h3><p>Get a Windows notification when a Daily game is waiting on you. Click it to go straight to the board. Works while the app is open.</p></div>
+      <div class="note"><img src="icon.png" alt=""><div><b>Your move</b>It's your turn in a Daily game.</div></div></div>
+    <div class="card"><h3>Steadier clicks</h3><p>A small wobble while clicking won't turn into a drag. Pick how much movement counts, or switch it off.</p></div>
+    <div class="card"><h3>Win, and the turtles swim</h3><p>Pick Turtles in Chess.com's Win Celebration menu, and they swim across your screen when you win. Or choose fireworks, balloons, shooting stars or falling pieces.</p><div class="demo swim" aria-hidden="true"><svg viewBox="-60 -34 130 72" width="74" style="flex:none"><path fill="#86b355" d="M28-2c6 14 0 26-14 34C10 22 12 10 18 0z"/><path fill="#a8cf73" d="M-40 2l-17 7 19 2zM30 12c8 2 14 0 18-7l-2-14-18 5z"/><ellipse cx="53" cy="-3" rx="13" ry="10.500" fill="#a8cf73"/><rect x="-43" y="2" width="82" height="14" rx="7" fill="#f0e2b0"/><path fill="#81b64c" d="M-47 8C-44-18-22-32 0-32S40-18 43 8z"/><path fill="#5d9948" d="M-49 5h94v6h-94zM10-13L4-3H-8l-6-10 6-10H4zM-15-7l-5 8h-10l-5-8 5-8h10zM31-7l-5 8H16l-5-8 5-8h10z"/><circle cx="57" cy="-5" r="3" fill="#20301a"/><path fill="#a8cf73" d="M24 9C22 28 10 40-6 38-2 26 4 16 10 8zM-26 9c-1 12-8 19-18 18 1-8 4-14 8-18z"/></svg><svg viewBox="-60 -34 130 72" width="50" style="flex:none;margin-top:14px"><path fill="#86b355" d="M28-2c6 14 0 26-14 34C10 22 12 10 18 0z"/><path fill="#a8cf73" d="M-40 2l-17 7 19 2zM30 12c8 2 14 0 18-7l-2-14-18 5z"/><ellipse cx="53" cy="-3" rx="13" ry="10.500" fill="#a8cf73"/><rect x="-43" y="2" width="82" height="14" rx="7" fill="#f0e2b0"/><path fill="#a9743f" d="M-47 8C-44-18-22-32 0-32S40-18 43 8z"/><path fill="#7c5129" d="M-49 5h94v6h-94zM10-13L4-3H-8l-6-10 6-10H4zM-15-7l-5 8h-10l-5-8 5-8h10zM31-7l-5 8H16l-5-8 5-8h10z"/><circle cx="57" cy="-5" r="3" fill="#20301a"/><path fill="#a8cf73" d="M24 9C22 28 10 40-6 38-2 26 4 16 10 8zM-26 9c-1 12-8 19-18 18 1-8 4-14 8-18z"/></svg><svg viewBox="-60 -34 130 72" width="62" style="flex:none"><path fill="#86b355" d="M28-2c6 14 0 26-14 34C10 22 12 10 18 0z"/><path fill="#a8cf73" d="M-40 2l-17 7 19 2zM30 12c8 2 14 0 18-7l-2-14-18 5z"/><ellipse cx="53" cy="-3" rx="13" ry="10.500" fill="#a8cf73"/><rect x="-43" y="2" width="82" height="14" rx="7" fill="#f0e2b0"/><path fill="#3f9c84" d="M-47 8C-44-18-22-32 0-32S40-18 43 8z"/><path fill="#2b7362" d="M-49 5h94v6h-94zM10-13L4-3H-8l-6-10 6-10H4zM-15-7l-5 8h-10l-5-8 5-8h10zM31-7l-5 8H16l-5-8 5-8h10z"/><circle cx="57" cy="-5" r="3" fill="#20301a"/><path fill="#a8cf73" d="M24 9C22 28 10 40-6 38-2 26 4 16 10 8zM-26 9c-1 12-8 19-18 18 1-8 4-14 8-18z"/></svg></div></div>
+    <div class="card"><h3>Your music, right there</h3><p>See what's playing on your PC, with the cover and time, and pause or skip without leaving the board.</p><div class="demo" aria-hidden="true"><div class="player"><span class="cover"></span><span class="bars"><u></u><u></u><u></u><u></u></span><b>Bohemian Rhapsody</b><span class="by">&middot; Queen</span><span class="tm">00:14<span class="of"> / 05:55</span></span><svg viewBox="0 0 44 11"><path d="M6 0v11L0 5.500zM12 0v11L6 5.500zM19 0h2.500v11H19zM23.500 0H26v11h-2.500zM32 0v11l6-5.500zM38 0v11l6-5.500z"/></svg></div></div></div>
+    <div class="card"><h3>Your rating on Discord</h3><p>Your status can show your username, Elo and the game you're in.</p><div class="demo status" aria-hidden="true"><img src="icon.png" alt=""><div><b>Chess.pc</b><span>In a game &middot; Rapid &middot; 10 min<br>player &middot; Elo 1200 &middot; White</span></div></div></div>
+    <div class="card"><h3>Spot other players</h3><p>See a badge on the profiles of people who use Chess.mac. Badges for Chess.pc players are coming. When they start, you'll be added to the list automatically, as a scrambled code instead of your name. You can switch that off in the settings.</p><div class="demo" aria-hidden="true"><b class="uses">Uses Chess.mac</b></div></div>
+    <div class="card"><h3>Fewer freezes mid-game</h3><p>Ads refreshing during a game can make the board hitch, so ad services are blocked while you play. Prefer to leave ads on? Turn this off in the menu.</p></div>
+    <div class="card"><h3>Quests, hats and secrets</h3><p>Three small goals every day, 8 hats for your turtles to unlock, and 13 secret achievements to find.</p></div>
+    <div class="card"><h3>Race your friends</h3><p>Every win moves your turtle forward in a weekly race. Your friends only need a Chess.com username.</p></div>
+    <div class="card"><h3>Show off your wins</h3><p>After a win, get a picture of the final board to copy or save.</p></div>
+    <div class="card"><h3>Know who's on</h3><p>Star players as favorites, give them private nicknames, and get a notification when one comes online.</p></div>
+    <div class="card wide"><h3>As fast as your monitor</h3><p>There's no 60 or 120 fps limit. Chess.pc follows your monitor's refresh rate, so a 144, 165 or 240 Hz screen can show every frame as you drag a piece.</p></div>
+  </div>
+</div></section>
+
+<section class="alt" id="download"><div class="wrap get">
+  <div><h2>Get Chess.pc</h2><p style="margin-top:16px">Free, for Windows 10 (version 1809 or newer) and Windows 11. You sign in with your own Chess.com account. Ad services are blocked while a game is running, and if Discord is open, your status shows your Chess.com username and rating. You can switch either off in the menu.</p>
+  <a class="btn" href="downloads/Chess.pc-Setup.exe" download>Download for Windows</a></div>
+  <ol class="steps">
+    <li><span><b>Open the download.</b> Windows may say it protected your PC, because the app isn't signed by a company it knows.</span></li>
+    <li><span><b>Choose More info, then Run anyway.</b> Only do this if you trust where you got it.</span></li>
+    <li><span><b>Click through the installer.</b> It installs just for you, so it doesn't ask for an administrator.</span></li>
+  </ol>
+</div></section>
+
+<footer><div class="wrap"><p style="margin-bottom:10px;color:var(--text)">Made by <a href="https://github.com/turtlethan">turtlethan</a></p><p>Chess.pc is an independent fan project. It isn't affiliated with, endorsed by or sponsored by Chess.com. It opens the Chess.com website, and that name belongs to its owner.</p></div></footer>
+
+<script>
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Morphy vs. the Duke of Brunswick and Count Isouard, 1858
+const game = 'e2e4 e4,e7e5 e5,g1f3 Nf3,d7d6 d6,d2d4 d4,c8g4 Bg4,d4e5 dxe5,g4f3 Bxf3,d1f3 Qxf3,d6e5 dxe5,f1c4 Bc4,g8f6 Nf6,f3b3 Qb3,d8e7 Qe7,b1c3 Nc3,c7c6 c6,c1g5 Bg5,b7b5 b5,c3b5 Nxb5,c6b5 cxb5,c4b5 Bxb5+,b8d7 Nbd7,e1c1 O-O-O,a8d8 Rd8,d1d7 Rxd7,d8d7 Rxd7,h1d1 Rd1,e7e6 Qe6,b5d7 Bxd7+,f6d7 Nxd7,b3b8 Qb8+,d7b8 Nxb8,d1d8 Rd8#'.split(',').map(s => s.split(' '));
+const board = document.getElementById('board'), list = document.getElementById('moves'), status = document.getElementById('status');
+let at, ply;
+const place = (el, sq) => { el.style.transform = `translate(${(sq.charCodeAt(0) - 97) * 100}%,${(8 - sq[1]) * 100}%)`; };
+function reset() {
+  board.innerHTML = '<div class="hl"></div><div class="hl"></div>'; list.innerHTML = ''; at = {}; ply = 0;
+  board.querySelectorAll('.hl').forEach(h => h.style.opacity = 0);
+  const back = '♜♞♝♛♚♝♞♜';
+  for (let f = 0; f < 8; f++) for (const [r, c, g] of [[1, 'w', back[f]], [2, 'w', '♟'], [7, 'b', '♟'], [8, 'b', back[f]]]) {
+    const el = document.createElement('div'), sq = 'abcdefgh'[f] + r;
+    el.className = 'pc ' + c; el.textContent = g + '\uFE0E'; place(el, sq); board.append(el); at[sq] = el;
+  }
+  status.textContent = 'White to move';
+}
+function shift(a, b) {
+  const old = at[b]; if (old) { old.style.opacity = 0; setTimeout(() => old.remove(), 250); }
+  at[b] = at[a]; delete at[a]; place(at[b], b);
+}
+function step() {
+  if (ply >= game.length) { reset(); return; }
+  const [m, san] = game[ply], a = m.slice(0, 2), b = m.slice(2);
+  shift(a, b); if (san === 'O-O-O') shift('a1', 'd1');
+  board.querySelectorAll('.hl').forEach((h, i) => { h.style.opacity = 1; place(h, i ? b : a); });
+  if (ply % 2 === 0) { const li = document.createElement('li'); li.innerHTML = `<i>${ply / 2 + 1}.</i><span></span><span></span>`; list.append(li); }
+  list.lastChild.children[1 + ply % 2].textContent = san;
+  ply++;
+  status.textContent = ply === game.length ? 'Checkmate' : ply % 2 ? 'Black to move' : 'White to move';
+}
+reset();
+if (still) { while (ply < game.length) step(); }
+else (function loop() { setTimeout(() => { if (!document.hidden) step(); loop(); }, ply >= game.length ? 5000 : 1100); })();
+</script>
+</body>
+</html>
