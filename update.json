@@ -1,13 +1,8 @@
 {
-  "version": "1.1.1",
-  "sha256": "92a544e8dbba9f2cf647334c0665ef15ca106db266b4057794e73d6625110efa",
-  "size": 2545574,
+  "version": "1.1.2",
+  "sha256": "55c2f4bdc29642e29ef177ab9675beea750c2d26ac9438d98c250536f70acbdd",
+  "size": 2545748,
   "notes": [
-    "Link with Chess.mac or another PC: your favorites, nicknames, hats, quests, secrets, race, rating goal and win celebration stay the same on both",
-    "The Music menu says which app the player is following",
-    "Smoothness Test in the menu, for anyone whose pieces stutter",
-    "Fixed: Dragging pieces is smoother, most of all on fast screens: the app's own checks wait until you let go, and downloaded games are read in the background",
-    "Fixed: Discord says Chess.pc, not Chess.mac",
-    "Fixed: The player finds your song even when something without a title is also playing, or your music app opens later"
+    "Badges on profiles have an icon: a desktop screen for Chess.pc and a laptop for Chess.mac"
   ]
 }
