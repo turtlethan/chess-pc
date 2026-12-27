@@ -1,12 +1,12 @@
 {
-  "version": "1.3.0",
-  "sha256": "bc9d4307d146fc9b7b7a0974dcd515c06a6bd405a4f8a9b078299a5961a61fc1",
-  "size": 2594643,
+  "version": "1.4.0",
+  "sha256": "021fe1ddefd16d6fa9123d5da56e7812785bd087aef29f6b6e276e21ee40213a",
+  "size": 2612535,
   "notes": [
-    "Rare turtles: big moments like 5 wins in a row or a brilliant move bring rare eggs. Hatch them in the new Collection, with 8 to find",
-    "Visit your friends' turtles and leave them a snack. Yours can only be visited if you turn it on under Friends in the Turtle window",
-    "The turtle by the clock cheers when you win, hides in its shell when you lose and dances to your music. It holds still during games",
-    "Your turtles and their names stay the same on your linked computers",
-    "The turtle by the clock now has the color you picked"
+    "200 more secret achievements, so there are now 213 to find",
+    "Tidier settings: everything is sorted into tabs, and you can search",
+    "Game found alert: a sound, and Chess.pc comes to the front when your game starts while you're in another app",
+    "Connection and battery check: a small warning in the top bar before you play, never during a game",
+    "A shorter Options menu, and Ctrl+comma opens all settings"
   ]
 }
