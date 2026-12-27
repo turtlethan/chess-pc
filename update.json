@@ -1,23 +1,13 @@
 {
-  "version": "1.1",
-  "sha256": "b61f3dca4906512d21b5634b9b577b5f7f475981f4ad48d118e51f6d756cce29",
-  "size": 2541141,
+  "version": "1.1.1",
+  "sha256": "92a544e8dbba9f2cf647334c0665ef15ca106db266b4057794e73d6625110efa",
+  "size": 2545574,
   "notes": [
-    "Turtle Race: every win moves your turtle in a weekly race against your friends",
-    "Daily quests with 8 hats to unlock, 13 secret achievements, and seasonal events",
-    "A turtle by the clock with your rating, streak, quests, friends online and Daily games",
-    "Favorites, private nicknames, and a notification when a favorite comes online",
-    "Share card: after a win, get a picture of the final board to copy or save",
-    "Rating goal, session stats when you quit, and a break after 3 losses in a row",
-    "New win celebrations: Fireworks, Falling Pieces, Shooting Stars, Balloons and Surprise Me",
-    "Brilliant icons when you got a brilliant and its review is ready",
-    "Turtle Streak and Animated Streak, off until you turn them on, and an evening reminder if your streak isn't safe yet",
-    "Your opponent's win rate next to their rating",
-    "The player shows whatever is playing on your PC, not only Spotify",
-    "Pick your own app icon, and which Elo Discord shows",
-    "A startup animation, a tour, and buttons that bounce when you press them",
-    "A small desktop window with your rating, streak and quests, off until you turn it on",
-    "Chess.pc can update itself",
-    "Fixed: The badge no longer adds text to your Chess.com status"
+    "Link with Chess.mac or another PC: your favorites, nicknames, hats, quests, secrets, race, rating goal and win celebration stay the same on both",
+    "The Music menu says which app the player is following",
+    "Smoothness Test in the menu, for anyone whose pieces stutter",
+    "Fixed: Dragging pieces is smoother, most of all on fast screens: the app's own checks wait until you let go, and downloaded games are read in the background",
+    "Fixed: Discord says Chess.pc, not Chess.mac",
+    "Fixed: The player finds your song even when something without a title is also playing, or your music app opens later"
   ]
 }
