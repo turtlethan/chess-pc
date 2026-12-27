@@ -122,7 +122,7 @@ footer p{max-width:62em}
 .btn{position:relative;overflow:hidden}.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,#ffffff70 50%,transparent 65%);transform:translateX(-100%);animation:sheen 5s 2s ease-in-out infinite}
 @keyframes sheen{0%,70%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
 .rv{opacity:0;transition:transform .8s cubic-bezier(.2,1.1,.3,1) var(--d,0s),opacity .5s ease-out var(--d,0s)}
-.rv.a{transform:translateY(50px)}.rv.b{transform:translateX(-60px) rotate(-2deg)}.rv.c{transform:translateX(60px) rotate(2deg)}.rv.e{transform:scale(.82)}.rv.g{transform:perspective(900px) rotateX(-32deg) translateY(40px)}
+.rv.from-a{transform:translateY(50px)}.rv.from-b{transform:translateX(-60px) rotate(-2deg)}.rv.from-c{transform:translateX(60px) rotate(2deg)}.rv.from-e{transform:scale(.82)}.rv.from-g{transform:perspective(900px) rotateX(-32deg) translateY(40px)}
 .rv.in{opacity:1;transform:none}
 .card{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
 @media(hover:hover){.card:hover{transform:translateY(-5px);box-shadow:0 18px 40px #0005}}
@@ -284,7 +284,7 @@ footer{background:var(--deep)}
 @keyframes launch{from{transform:translateY(420px) rotate(-5deg) scale(.7);opacity:0}30%{opacity:1}}
 .wd{display:inline-block;overflow:clip;overflow-clip-margin:.08em;padding-bottom:.12em;margin-bottom:-.12em}.wd i{display:inline-block;font-style:normal;transform:translateY(125%) rotate(9deg);transform-origin:0 100%;transition:transform .95s cubic-bezier(.16,1.12,.3,1) calc(var(--i)*.075s)}.go .wd i{transform:none}
 .rv{transition:transform 1.05s cubic-bezier(.16,1.14,.3,1) var(--d,0s),opacity .45s ease-out var(--d,0s)}
-.rv.a{transform:perspective(1100px) translateY(110px) rotateX(-34deg) scale(.92)}.rv.b{transform:perspective(1100px) translate(-90px,70px) rotateY(38deg) rotate(-4deg)}.rv.c{transform:perspective(1100px) translate(90px,70px) rotateY(-38deg) rotate(4deg)}.rv.e{transform:perspective(1100px) translateY(60px) rotateY(80deg)}.rv.g{transform:perspective(1100px) translateY(120px) scale(.7) rotate(5deg)}
+.rv.from-a{transform:perspective(1100px) translateY(110px) rotateX(-34deg) scale(.92)}.rv.from-b{transform:perspective(1100px) translate(-90px,70px) rotateY(38deg) rotate(-4deg)}.rv.from-c{transform:perspective(1100px) translate(90px,70px) rotateY(-38deg) rotate(4deg)}.rv.from-e{transform:perspective(1100px) translateY(60px) rotateY(80deg)}.rv.from-g{transform:perspective(1100px) translateY(120px) scale(.7) rotate(5deg)}
 .rv.in{opacity:1;transform:none}
 .card.rv>*{opacity:0;translate:0 26px;transition:opacity .5s calc(var(--d,0s) + .22s),translate .8s cubic-bezier(.16,1.2,.3,1) calc(var(--d,0s) + .22s)}.card.rv>:nth-child(2){transition-delay:calc(var(--d,0s) + .3s)}.card.rv>:nth-child(n+3){transition-delay:calc(var(--d,0s) + .4s)}.card.rv.in>*{opacity:1;translate:0 0}
 .card{transition:transform .35s cubic-bezier(.2,1.3,.4,1),box-shadow .3s}
@@ -677,10 +677,10 @@ if (!still && matchMedia('(hover: hover)').matches) document.addEventListener('p
 
 // Things arrive as you scroll to them, each a little differently, and only move while on screen
 if (document.documentElement.classList.contains('anim')) {
-  const kinds = ['b', 'a', 'c', 'e', 'g'];
+  const kinds = ['b', 'a', 'c', 'e', 'g'];   // which way it comes in; the class is from-…, since plain .b is a black chess piece
   document.querySelectorAll('.row>div>p, .lanes .lane, .pond, .days, .lv, .card, .steps li, .get p, .get .btn').forEach(e => {
     const n = [...e.parentNode.children].indexOf(e), k = e.matches('.card') ? (e.closest('.three') ? 'bac'[n] : kinds[n % 5]) : e.matches('.steps li, .lane') ? 'c' : e.matches('.pond') ? 'e' : 'a';
-    e.classList.add('rv', k); e.style.setProperty('--d', (e.closest('.three, .steps') ? n * .12 : 0) + 's');
+    e.classList.add('rv', 'from-' + k); e.style.setProperty('--d', (e.closest('.three, .steps') ? n * .12 : 0) + 's');
   });
   const once = new IntersectionObserver(es => es.forEach(({ target: t, isIntersecting }) => {
     if (!isIntersecting) return;
@@ -688,7 +688,7 @@ if (document.documentElement.classList.contains('anim')) {
   }), { threshold: .12 });
   const show = e => {
     e.classList.add('in'); if (e.closest('.card')) count(e);
-    setTimeout(() => e.classList.remove('rv', 'in', ...kinds), 1500);   // hands hovering back to the card
+    setTimeout(() => e.classList.remove('rv', 'in', ...kinds.map(k => 'from-' + k)), 1500);   // hands hovering back to the card
   };
   // The pinned streak screen clips what starts below it, so it reveals everything inside at once
   document.querySelectorAll('.rv, .hold').forEach(e => { if (e.matches('.hold') || !e.closest('.hold')) once.observe(e); });
