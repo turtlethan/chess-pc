@@ -1,8 +1,9 @@
 {
-  "version": "1.1.2",
-  "sha256": "55c2f4bdc29642e29ef177ab9675beea750c2d26ac9438d98c250536f70acbdd",
-  "size": 2545748,
+  "version": "1.1.3",
+  "sha256": "3510040afc0f476030da95df3df6c5bcda4399783721f7eeb1b98f680300880b",
+  "size": 2551823,
   "notes": [
-    "Badges on profiles have an icon: a desktop screen for Chess.pc and a laptop for Chess.mac"
+    "Challenges come alive: swords clash when someone challenges you, a paper plane flies off when you send one, and the buttons react when you accept, decline or cancel",
+    "Rating goals for Rapid, Blitz and Bullet at the same time, each with its own progress"
   ]
 }
