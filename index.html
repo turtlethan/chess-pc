@@ -713,11 +713,14 @@ if (!still) {
 
 // The streak turtle's levels
 const levels = [[1,"Emerald",["#c9ff8a","#4fc451","#12703c","#a9e07a","#6dff7a"]],[7,"Ocean",["#a8f3ff","#1fa2ff","#1440a8","#7fdcf0","#35c3ff"]],[14,"Bubblegum",["#ffe0f2","#ff5fb0","#a61d6d","#ffb6da","#ff7cc4"]],[30,"Galaxy",["#ffc2ff","#a14bff","#3d1391","#cda6ff","#c065ff"]],[60,"Lava",["#ffd36b","#ff4326","#861010","#ffab7a","#ff6a35"]],[100,"Gold",["#fffbd1","#ffc42e","#a05f04","#ffe39a","#ffd95a"]],[200,"Midnight",["#7dffea","#2c3444","#0a0d14","#8b98ad","#38f5d8"]],[365,"Rainbow",["#ffd1f0","#ff4f8b","#7a1fd0","#a9e07a","#ff9bf5"]]];
-{ const sec = document.getElementById('streak'), pond = document.getElementById('pond'), lv = document.getElementById('lv'), days = document.getElementById('days'); let now = 0, roll;
+{ const sec = document.getElementById('streak'), pond = document.getElementById('pond'), lv = document.getElementById('lv'), days = document.getElementById('days'); let now = 0, roll, busy = 0, again = false;
+  // A flip always finishes: new levels reached meanwhile change the colors at once and get one more flip afterwards
+  const flip = () => { if (performance.now() < busy) { again = true; return; } busy = performance.now() + 1600; again = false; pond.classList.remove('up'); void pond.offsetWidth; pond.classList.add('up'); };
+  pond.addEventListener('animationend', e => { if (e.animationName === 'trick') { busy = 0; if (again) flip(); } });
   const set = (i, party) => { now = i; const [d, name, t] = levels[i]; t.forEach((c, k) => sec.style.setProperty('--t' + k, c));
     clearInterval(roll); const from = +(days.querySelector('b') || {}).textContent || d; days.innerHTML = `<b>${d}</b> day${d > 1 ? 's' : ''} · ${name}`;
     if (party && !still) { const b = days.firstChild; let k = 0; roll = setInterval(() => { k++; b.textContent = Math.round(from + (d - from) * (1 - Math.pow(1 - k / 16, 3))); if (k === 16) clearInterval(roll); }, 28); b.animate({ scale: [1, 1.14, 1] }, { duration: 460, easing: 'ease-out' }); } [...lv.children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
-    if (party && !still) { pond.classList.remove('up'); void pond.offsetWidth; pond.classList.add('up');
+    if (party && !still) { flip();
       const q = pond.getBoundingClientRect(); if (q.bottom > 0 && q.top < innerHeight) burst(q.left + q.width / 2, q.top + q.height / 2, t, 46, 1.25); } };
   levels.forEach(([d, name, t], i) => { const b = document.createElement('button'); b.type = 'button'; b.title = `${d} day${d > 1 ? 's' : ''}`; b.setAttribute('aria-label', `${name}, ${b.title}`);
     b.style.cssText = `--a:${t[0]};--b:${t[1]};--c:${t[2]}`; b.onclick = () => { days.setAttribute('aria-live', 'polite'); if (still) set(i, true); else scrollTo({ top: dive.getBoundingClientRect().top + scrollY + (i + .5) / levels.length * (dive.offsetHeight - innerHeight), behavior: 'smooth' }); }; lv.append(b); });
