@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#242622">
 <link rel="icon" href="icon.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Chess.pc","operatingSystem":"Windows 10, Windows 11","applicationCategory":"GameApplication","softwareVersion":"1.5.0","author":{"@type":"Person","name":"turtlethan"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Chess.pc","operatingSystem":"Windows 10, Windows 11","applicationCategory":"GameApplication","softwareVersion":"1.6.0","author":{"@type":"Person","name":"turtlethan"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
 <style>
 :root{--bg:#242622;--deep:#1a1c19;--panel:#2f322d;--line:#41453e;--text:#eef0e9;--dim:#b0b5a8;--green:#7fb557;--green-lo:#527c36;--sq-l:#dde2cd;--sq-d:#66915a;
@@ -274,7 +274,8 @@ footer{background:var(--deep)}
 @media(max-width:640px){.trio{grid-template-columns:minmax(0,1fr)}.trio .wide{grid-column:auto}.links{gap:14px;font-size:.92rem}.links a[href="#download"]{padding:7px 13px}.brand{font-size:1.05rem;gap:8px}.brand img{width:32px;height:32px}.streak .lv{gap:7px}.streak .lv button{width:35px;height:35px}}
 @media(prefers-reduced-motion:reduce){.fish,.racer{display:none}.win{transform:none}}
 /* livelier motion */
-.pc span{display:block;line-height:1}
+.pc span{position:absolute;inset:3%}.board,.lanes .track,.mini.sq{--sq-l:#eeeed3;--sq-d:#789758}.co{position:absolute;font:700 2.500cqw/1.1 var(--body);color:var(--sq-l);pointer-events:none}.co:nth-of-type(odd):nth-of-type(-n+8),.co:nth-of-type(even):nth-of-type(n+9){color:var(--sq-d)}
+.mini .pn{height:46px}.man{display:block;width:100%;height:100%}.lanes .track .man{width:82px;height:82px;margin:5px}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:15;pointer-events:none}
 .hero h1{text-shadow:none}.wo{display:inline-block;white-space:nowrap}.hero h1 i{display:inline-block;font-style:normal}
 .anim .hero h1 .wo{animation:none}.anim .hero h1 i{animation:surface 1.15s calc(.45s + var(--i)*.032s) cubic-bezier(.16,1.25,.3,1) backwards}
@@ -309,7 +310,7 @@ footer{background:var(--deep)}
 @keyframes tjump{0%,16%,100%{transform:none}5%{transform:translateY(-9px)}10%{transform:translateY(0) scale(1.05,.95)}}
 .trio{grid-auto-flow:dense}.full{padding:0;overflow:hidden;border:1px solid var(--line);aspect-ratio:21/9;display:flex;flex-direction:column}.full .dots{margin:0;padding:10px 14px;background:#141613}.trio .wide .full .player{font-size:11px;gap:8px}.trio .wide .full .cover{width:22px;height:22px}.fill{flex:1;display:grid;place-items:center;min-height:0;background:var(--bg)}
 .fsb{height:88%;aspect-ratio:1;border-radius:4px;background:var(--sq-l) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M1 .5h8M0 1.5h8M1 2.5h8M0 3.5h8M1 4.5h8M0 5.5h8M1 6.5h8M0 7.5h8' stroke='%2366915a' stroke-dasharray='1'/%3E%3C/svg%3E")}
-.shelf{display:flex;justify-content:space-evenly;padding:16px 10px 0;height:104px;border-bottom:12px solid #8a5a34;overflow:hidden}.shelf span{width:72px;height:72px;border:4px solid #dba63f;border-radius:5px;margin-top:4px;background:conic-gradient(var(--sq-d) 25%,var(--sq-l) 0 50%,var(--sq-d) 0 75%,var(--sq-l) 0) 0 0/32px 32px;color:#2b2f29;font:44px/62px "Apple Symbols","Segoe UI Symbol",sans-serif;text-align:center;animation:onshelf 6s cubic-bezier(.3,1.5,.6,1) infinite}.shelf span:nth-child(2){animation-delay:.25s}.shelf span:nth-child(3){animation-delay:.5s}
+.shelf,.fsb{--sq-l:#eeeed3;--sq-d:#789758}.shelf .man{width:62px;height:62px;margin:1px}.shelf{display:flex;justify-content:space-evenly;padding:16px 10px 0;height:104px;border-bottom:12px solid #8a5a34;overflow:hidden}.shelf span{width:72px;height:72px;border:4px solid #dba63f;border-radius:5px;margin-top:4px;background:conic-gradient(var(--sq-d) 25%,var(--sq-l) 0 50%,var(--sq-d) 0 75%,var(--sq-l) 0) 0 0/32px 32px;color:#2b2f29;font:44px/62px "Apple Symbols","Segoe UI Symbol",sans-serif;text-align:center;animation:onshelf 6s cubic-bezier(.3,1.5,.6,1) infinite}.shelf span:nth-child(2){animation-delay:.25s}.shelf span:nth-child(3){animation-delay:.5s}
 @keyframes onshelf{0%{transform:translateY(-110px)}12%,93%{transform:none;opacity:1}100%{transform:none;opacity:0}}
 .hours{display:flex;align-items:flex-end;gap:5px;height:104px}.hours u{flex:1;border-radius:4px 4px 0 0;background:#ffffff2e;transform-origin:50% 100%;animation:grow5 6s cubic-bezier(.2,1.2,.4,1) var(--w) infinite both}.hours .top{background:#a5d26b}@keyframes grow5{0%{transform:scaleY(0)}14%,94%{transform:none;opacity:1}100%{transform:none;opacity:0}}
 .find div{border:1px solid var(--line);border-radius:9px;padding:7px 11px;font-size:.92rem}.find div span{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;color:var(--text);border-right:2px solid var(--green);animation:type5 5s steps(6) infinite}@keyframes type5{0%,10%{width:0}40%,100%{width:3.1em}}.find i{display:flex;align-items:center;justify-content:space-between;margin-top:10px;font-style:normal;font-weight:700;font-size:.92rem}.find i u{width:36px;height:20px;border-radius:10px;background:radial-gradient(circle at 26px 50%,#fff 7px,transparent 8px),var(--green)}
@@ -340,8 +341,8 @@ footer{background:var(--deep)}
   <div><h2>As fast as your monitor</h2>
   <p>There's no 60 or 120 fps limit. Chess.pc follows your monitor's refresh rate, so a 144, 165 or 240 Hz screen can show every frame as you drag a piece.</p></div>
   <div class="lanes" aria-hidden="true">
-    <div class="lane"><label>60 frames a second</label><div class="track"><span id="k60">&#9822;&#xFE0E;</span></div></div>
-    <div class="lane"><label>Your browser's full rate</label><div class="track"><span id="kmax">&#9822;&#xFE0E;</span></div></div>
+    <div class="lane"><label>60 frames a second</label><div class="track"><span id="k60"><img class="man" src="pieces/bN.svg" alt=""></span></div></div>
+    <div class="lane"><label>Your browser's full rate</label><div class="track"><span id="kmax"><img class="man" src="pieces/bN.svg" alt=""></span></div></div>
   </div>
 </div></section>
 
@@ -414,7 +415,7 @@ footer{background:var(--deep)}
       <div class="desk" aria-hidden="true"><div class="note"><img src="icon.png" alt=""><div><b>Your move</b>It's your turn in a Daily game.</div></div></div></div>
     <div data-live class="card"><h3>Never miss your game</h3><p>In another app when your opponent shows up? You hear a sound, and Chess.pc comes to the front.</p><div class="demo ask" aria-hidden="true"><div class="face" style="font-size:26px">&#9822;&#xFE0E;</div><div><b>Your game is on</b><span>Chess.pc came to the front.</span></div></div></div>
     <div data-live class="card"><h3>Ready before you play</h3><p>The top bar warns you about shaky internet or a low battery. It never covers the board and is gone once you play.</p><div class="demo" aria-hidden="true"><b style="display:inline-block;padding:5px 12px;border-radius:12px;background:#4a3820;color:#ffe0a8;font-size:.82rem">Battery at 12%, plug in before you play</b></div></div>
-    <div data-live class="card"><h3>Steadier clicks</h3><p>A small wobble while clicking won't turn into a drag. Pick how much movement counts, or switch it off.</p><div class="demo mini sq" aria-hidden="true"><span class="pn">&#9823;&#xFE0E;</span><svg class="cur" viewBox="0 0 20 24"><path d="M2 1v18l5-4 3 7 3-1-3-7h7z" fill="#fff" stroke="#222" stroke-width="1.5"/></svg></div></div>
+    <div data-live class="card"><h3>Steadier clicks</h3><p>A small wobble while clicking won't turn into a drag. Pick how much movement counts, or switch it off.</p><div class="demo mini sq" aria-hidden="true"><span class="pn"><img class="man" src="pieces/bP.svg" alt=""></span><svg class="cur" viewBox="0 0 20 24"><path d="M2 1v18l5-4 3 7 3-1-3-7h7z" fill="#fff" stroke="#222" stroke-width="1.5"/></svg></div></div>
     <div data-live class="card"><h3>See what's waiting</h3><p>The taskbar icon counts the Daily games that wait for your move, and gives a little jump when there's a new one.</p><div class="demo task" aria-hidden="true"><u></u><u></u><span><img src="icon.png" alt="" width="46" height="46"><b>2</b></span><u></u></div></div>
     <div data-live class="card wide"><h3>Your music, right there</h3><p>See whatever is playing on your PC: Spotify, YouTube, videos and more. Pause or skip without leaving the board.</p><div class="demo" aria-hidden="true"><div class="player"><span class="cover"></span><span class="bars"><u></u><u></u><u></u><u></u></span><b>Bohemian Rhapsody</b><span class="by">&middot; Queen</span><span class="tm">00:14<span class="of"> / 05:55</span></span><svg viewBox="0 0 44 11"><path d="M6 0v11L0 5.500zM12 0v11L6 5.500zM19 0h2.500v11H19zM23.500 0H26v11h-2.500zM32 0v11l6-5.500zM38 0v11l6-5.500z"/></svg></div></div></div>
     <div data-live class="card"><h3>Your rating on Discord</h3><p>Your status can show your username, Elo, the game you're in and your own turtle.</p><div class="demo status" aria-hidden="true"><img src="icon.png" alt=""><div><b>Chess.pc</b><span>In a game &middot; Rapid &middot; 10 min<br>player &middot; Elo 1200 &middot; White</span></div></div></div>
@@ -427,7 +428,7 @@ footer{background:var(--deep)}
     <div data-live class="card wide"><h3>Pick your own icon</h3><p>Choose from 9 colors and 5 pictures for the app's icon in your taskbar. Yes, one of them is a turtle, and it looks just like yours.</p><div class="demo icons" aria-hidden="true"><img src="icons/purple-turtle.png" alt="" width="58" height="58" loading="lazy"><img src="icons/green-knight.png" alt="" width="58" height="58" loading="lazy"><img src="icons/gold-queen.png" alt="" width="58" height="58" loading="lazy"><img src="icons/black-brilliant.png" alt="" width="58" height="58" loading="lazy"><img src="icons/pink-king.png" alt="" width="58" height="58" loading="lazy"></div></div>
     <div data-live class="card"><h3>Fewer freezes mid-game</h3><p>Ads refreshing during a game can make the board hitch, so ad services are blocked while you play. Prefer to leave ads on? Turn this off in the settings.</p></div>
     <div data-live class="card wide"><h3>Full screen, with nothing missing</h3><p>Press F11 and the game fills your screen. The song, the menu and the window buttons stay in the bar along the top.</p><div class="demo full" aria-hidden="true"><div class="dots"><svg class="menu" viewBox="0 0 14 10"><path d="M0 1h14M0 5h14M0 9h14"/></svg><div class="player"><span class="cover"></span><span class="bars"><u></u><u></u><u></u><u></u></span><b>Bohemian Rhapsody</b><span class="by">&middot; Queen</span><span class="tm">00:14<span class="of"> / 05:55</span></span><svg viewBox="0 0 44 11"><path d="M6 0v11L0 5.500zM12 0v11L6 5.500zM19 0h2.500v11H19zM23.500 0H26v11h-2.500zM32 0v11l6-5.500zM38 0v11l6-5.500z"/></svg></div><svg class="caps" viewBox="0 0 74 10"><path d="M0 5h10M32.500.5h9v9h-9zM64 .5l9 9M73 .5l-9 9"/></svg></div><div class="fill"><div class="fsb"></div></div></div></div>
-    <div data-live class="card"><h3>Your game of the month</h3><p>Vote for your best win of each month and keep it on your shelf.</p><div class="demo shelf" aria-hidden="true"><span>&#9822;&#xFE0E;</span><span>&#9819;&#xFE0E;</span><span>&#9818;&#xFE0E;</span></div></div>
+    <div data-live class="card"><h3>Your game of the month</h3><p>Vote for your best win of each month and keep it on your shelf.</p><div class="demo shelf" aria-hidden="true"><span><img class="man" src="pieces/wN.svg" alt=""></span><span><img class="man" src="pieces/bQ.svg" alt=""></span><span><img class="man" src="pieces/wK.svg" alt=""></span></div></div>
     <div data-live class="card"><h3>Find your best hours</h3><p>See which hours and days you win most, from your last 90 days of games.</p><div class="demo hours" aria-hidden="true"><u style="height:8%;--w:0.00s"></u><u style="height:4%;--w:0.06s"></u><u style="height:4%;--w:0.12s"></u><u style="height:4%;--w:0.18s"></u><u style="height:20%;--w:0.24s"></u><u style="height:34%;--w:0.30s"></u><u style="height:30%;--w:0.36s"></u><u style="height:42%;--w:0.42s"></u><u style="height:38%;--w:0.48s"></u><u style="height:46%;--w:0.54s"></u><u class=top style="height:88%;--w:0.60s"></u><u class=top style="height:96%;--w:0.66s"></u><u class=top style="height:84%;--w:0.72s"></u><u style="height:52%;--w:0.78s"></u></div></div>
     <div data-live class="card"><h3>Settings you can search</h3><p>Every option sits in a tab inside Chess.com's own settings. Type a word to find the one you want.</p><div class="demo find" aria-hidden="true"><div>&#128269;&ensp;<span>turtle</span></div><i>Desktop Turtle<u></u></i></div></div>
     <div data-live class="card"><h3>Keep a backup</h3><p>Save your turtle and settings to a file, and open it on another PC or a Mac.</p><div class="demo ask" aria-hidden="true"><div style="font-size:2.1rem;line-height:1">&#128190;</div><div><b>Backup saved</b><span>Your turtle, shells, hats and settings.</span></div></div></div>
@@ -445,7 +446,7 @@ footer{background:var(--deep)}
   </ol>
 </div></section>
 
-<footer><div class="wrap"><p style="margin-bottom:10px;color:var(--text)">Made by <a href="https://github.com/turtlethan">turtlethan</a>. Questions, bugs or ideas? <a href="https://discord.gg/kj8GUYFAET">Join our Discord</a>.</p><p>Chess.pc is an independent fan project. It isn't affiliated with, endorsed by or sponsored by Chess.com. It opens the Chess.com website, and that name belongs to its owner.</p></div></footer>
+<footer><div class="wrap"><p style="margin-bottom:10px;color:var(--text)">Made by <a href="https://github.com/turtlethan">turtlethan</a>. Questions, bugs or ideas? <a href="https://discord.gg/kj8GUYFAET">Join our Discord</a>.</p><p>Chess.pc is an independent fan project. It isn't affiliated with, endorsed by or sponsored by Chess.com. It opens the Chess.com website, and that name belongs to its owner.</p><p style="margin-top:10px">Chess pieces on this page: <a href="https://github.com/lichess-org/lila/tree/master/public/piece/maestro">Maestro</a> by sadsnake1, unchanged, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>.</p></div></footer>
 
 <script>
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -455,10 +456,10 @@ const burst = (() => {
   const cv = document.createElement('canvas'), g = cv.getContext('2d'), bits = []; cv.id = 'fx'; cv.setAttribute('aria-hidden', 'true'); document.body.append(cv);
   let on = false, last = 0, top = 0;
   const frame = now => {
-    const dt = Math.max(0, Math.min(now - last, 40)) / 1000; last = now; const up = scrollY - top; top = scrollY; g.clearRect(0, 0, cv.width, cv.height);
+    const dt = Math.max(0, Math.min(now - last, 40)) / 1000, moved = scrollY - top; last = now; top = scrollY; g.clearRect(0, 0, cv.width, cv.height);
     for (let i = bits.length - 1; i >= 0; i--) {
-      const b = bits[i]; b.age += dt; b.y -= up; if (b.age > b.life) { bits.splice(i, 1); continue; }
-      const drag = Math.pow(.16, dt); b.x += b.vx * dt; b.y += b.vy * dt; b.vx *= drag; b.vy = b.vy * drag + (b.kind === 1 ? -260 : 620) * dt; b.a += b.va * dt;
+      const b = bits[i]; b.age += dt; if (b.age > b.life) { bits.splice(i, 1); continue; }
+      const drag = Math.pow(.16, dt); b.x += b.vx * dt; b.y += b.vy * dt - moved; b.vx *= drag; b.vy = b.vy * drag + (b.kind === 1 ? -260 : 620) * dt; b.a += b.va * dt;
       const k = b.age / b.life; g.globalAlpha = Math.min(1, (1 - k) * 2.2); g.save(); g.translate(b.x, b.y); g.rotate(b.a); g.fillStyle = g.strokeStyle = b.c;
       if (b.kind === 0) { g.scale(1, Math.cos(b.a * 2.3)); g.fillRect(-b.z / 2, -b.z / 2, b.z, b.z); }
       else if (b.kind === 1) { g.lineWidth = 2; g.beginPath(); g.arc(0, 0, b.z * .6 * Math.min(1, k * 8), 0, 7); g.stroke(); }
@@ -470,7 +471,7 @@ const burst = (() => {
   return (x, y, colors, n = 24, force = 1, kinds = [0, 0, 1, 2]) => {
     if (!on) { cv.width = innerWidth; cv.height = innerHeight; }
     for (let i = 0; i < n && bits.length < 220; i++) { const a = Math.random() * 6.283, v = (240 + Math.random() * 760) * force; bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 200 * force, a: a, va: (Math.random() - .5) * 11, z: (6 + Math.random() * 13) * Math.sqrt(force), c: colors[i % colors.length], kind: kinds[i % kinds.length], p: i % 6, age: 0, life: .8 + Math.random() * .9 }); }
-    if (!on) { on = true; top = scrollY; last = performance.now(); requestAnimationFrame(frame); }
+    if (!on) { on = true; last = performance.now(); top = scrollY; requestAnimationFrame(frame); }
   };
 })();
 
@@ -508,12 +509,12 @@ const board = document.getElementById('board'), list = document.getElementById('
 let at, ply;
 const place = (el, sq) => { el.style.transform = `translate(${(sq.charCodeAt(0) - 97) * 100}%,${(8 - sq[1]) * 100}%)`; };
 function reset() {
-  board.innerHTML = '<div class="hl"></div><div class="hl"></div>'; list.innerHTML = ''; at = {}; ply = 0;
+  board.innerHTML = '<div class="hl"></div><div class="hl"></div>' + [...'87654321'].map((n, i) => `<b class="co" style="left:.6%;top:${i * 12.5 + .5}%">${n}</b>`).join('') + [...'abcdefgh'].map((n, i) => `<b class="co" style="right:${87.5 - i * 12.5 + .7}%;bottom:.3%">${n}</b>`).join(''); list.innerHTML = ''; at = {}; ply = 0;
   board.querySelectorAll('.hl').forEach(h => h.style.opacity = 0);
-  const back = '♜♞♝♛♚♝♞♜';
-  for (let f = 0; f < 8; f++) for (const [r, c, g] of [[1, 'w', back[f]], [2, 'w', '♟'], [7, 'b', '♟'], [8, 'b', back[f]]]) {
+  const back = 'rnbqkbnr';
+  for (let f = 0; f < 8; f++) for (const [r, c, g] of [[1, 'w', back[f]], [2, 'w', 'p'], [7, 'b', 'p'], [8, 'b', back[f]]]) {
     const el = document.createElement('div'), sq = 'abcdefgh'[f] + r;
-    el.className = 'pc ' + c; el.innerHTML = `<span>${g}\uFE0E</span>`; place(el, sq); board.append(el); at[sq] = el;
+    el.className = 'pc ' + c; el.innerHTML = `<span><img class="man" src="pieces/${c}${g.toUpperCase()}.svg" alt="" draggable="false"></span>`; place(el, sq); board.append(el); at[sq] = el;
   }
   status.textContent = 'White to move';
 }
@@ -681,13 +682,16 @@ if (document.documentElement.classList.contains('anim')) {
     const n = [...e.parentNode.children].indexOf(e), k = e.matches('.card') ? (e.closest('.three') ? 'bac'[n] : kinds[n % 5]) : e.matches('.steps li, .lane') ? 'c' : e.matches('.pond') ? 'e' : 'a';
     e.classList.add('rv', k); e.style.setProperty('--d', (e.closest('.three, .steps') ? n * .12 : 0) + 's');
   });
-  const once = new IntersectionObserver(es => es.forEach(({ target: e, isIntersecting }) => {
+  const once = new IntersectionObserver(es => es.forEach(({ target: t, isIntersecting }) => {
     if (!isIntersecting) return;
-    once.unobserve(e); e.classList.add('in'); if (e.closest('.card')) count(e);
-    setTimeout(() => e.classList.remove('rv', 'in', ...kinds), 1500);   // hands hovering back to the card
+    once.unobserve(t); if (t.matches('.hold')) t.querySelectorAll('.rv').forEach(show); else show(t);
   }), { threshold: .12 });
-  document.querySelectorAll('.rv').forEach(e => { if (!e.closest('.hold')) once.observe(e); });
-  new IntersectionObserver((es, o) => { if (!es.some(e => e.isIntersecting)) return; o.disconnect(); document.querySelectorAll('.hold .rv').forEach(e => { e.classList.add('in'); setTimeout(() => e.classList.remove('rv', 'in', ...kinds), 1500); }); }, { threshold: .35 }).observe(document.querySelector('.hold'));
+  const show = e => {
+    e.classList.add('in'); if (e.closest('.card')) count(e);
+    setTimeout(() => e.classList.remove('rv', 'in', ...kinds), 1500);   // hands hovering back to the card
+  };
+  // The pinned streak screen clips what starts below it, so it reveals everything inside at once
+  document.querySelectorAll('.rv, .hold').forEach(e => { if (e.matches('.hold') || !e.closest('.hold')) once.observe(e); });
   // Headings rise word by word
   const words = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { words.unobserve(e.target); e.target.classList.add('go'); } }), { threshold: .4 });
   document.querySelectorAll('section h2').forEach(h => { h.innerHTML = h.textContent.split(' ').map((w, i) => `<span class="wd"><i style="--i:${i}">${w}</i></span>`).join(' '); words.observe(h); });
