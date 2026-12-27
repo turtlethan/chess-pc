@@ -1,14 +1,12 @@
 {
-  "version": "1.2.0",
-  "sha256": "d1ed88fcb640432b5f2650d4239a326162114fed411581118529ea2b1089489b",
-  "size": 2578742,
+  "version": "1.3.0",
+  "sha256": "bc9d4307d146fc9b7b7a0974dcd515c06a6bd405a4f8a9b078299a5961a61fc1",
+  "size": 2594643,
   "notes": [
-    "Pet turtle: hatch an egg, name your turtle, feed it and watch it grow as you play. It naps while you're away",
-    "Turtle Shop: earn shells with wins, puzzles and quests, and spend them on colors, hats, trails and homes. No real money",
-    "Season pass: free, new every month, with 30 levels and a special turtle at the end",
-    "Chess Wrapped: your month as a little show, with a picture to share",
-    "Themes for the whole app: Ocean, Midnight, Candy and Lava",
-    "A Turtle menu with everything for your turtle in one place",
-    "All of it stays the same on your linked computers"
+    "Rare turtles: big moments like 5 wins in a row or a brilliant move bring rare eggs. Hatch them in the new Collection, with 8 to find",
+    "Visit your friends' turtles and leave them a snack. Yours can only be visited if you turn it on under Friends in the Turtle window",
+    "The turtle by the clock cheers when you win, hides in its shell when you lose and dances to your music. It holds still during games",
+    "Your turtles and their names stay the same on your linked computers",
+    "The turtle by the clock now has the color you picked"
   ]
 }
