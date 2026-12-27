@@ -1,12 +1,22 @@
 {
-  "version": "1.4.0",
-  "sha256": "021fe1ddefd16d6fa9123d5da56e7812785bd087aef29f6b6e276e21ee40213a",
-  "size": 2612535,
+  "version": "1.5.0",
+  "sha256": "ec49df132c6cf20cc84ca99f06aada0b33a2075d3996f9f9e765e11436b32f14",
+  "size": 2650997,
   "notes": [
-    "200 more secret achievements, so there are now 213 to find",
-    "Tidier settings: everything is sorted into tabs, and you can search",
-    "Game found alert: a sound, and Chess.pc comes to the front when your game starts while you're in another app",
-    "Connection and battery check: a small warning in the top bar before you play, never during a game",
-    "A shorter Options menu, and Ctrl+comma opens all settings"
+    "Decorate your turtle's tank with kelp, rocks, a castle, a shipwreck and more",
+    "Turtle adventures: send your turtle exploring for 1, 4 or 10 hours, and it brings back shells and sometimes a treasure",
+    "Desktop turtle: it walks along the bottom of your screen while you're not playing",
+    "Game of the month: vote for your best win and keep it on your shelf",
+    "Best time to play: see the hours and days you win most",
+    "Guestbook: friends who visit your turtle can leave a stamp",
+    "Friend streaks: see how many days in a row you've played a friend",
+    "Warm-up: three quick puzzles before your first game of the day, for 5 shells",
+    "Your turtle's birthday, with a party and a present",
+    "Your turtle, with its color and hat, is the picture in your Discord status",
+    "The taskbar icon shows how many Daily games are waiting for your move",
+    "The turtle app icon is now your own turtle, with its color or rare kind and its hat",
+    "A turtle screen saver",
+    "Backup file: save your turtle and settings, and restore them on another PC or a Mac",
+    "Pages with a white background, like Chess.com's human check, no longer turn dark and hard to read"
   ]
 }
