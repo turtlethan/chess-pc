@@ -1,13 +1,10 @@
 {
-  "version": "1.9.0",
-  "sha256": "3d7878ea3680e884157ab8b911f47ac16920be8098b961dfa93f3f28f3c7da58",
-  "size": 3376713,
+  "version": "1.9.1",
+  "sha256": "dd2e69610a9c800e119e41abfac6bbb308218de31a98134a036b8f2b7281756d",
+  "size": 3377211,
   "notes": [
-    "A clock in the top bar. Point at it for the date",
-    "Start Game glows, with a chess board gliding by under the words",
-    "1 min, 3 min, 5 min and the other times have their own color and icon for bullet, blitz, rapid and daily",
-    "Stats, streak days, friends and brilliant move posts on the home page are animated",
-    "Icons in the side menu move when you point at them",
-    "The home page's animations are quicker"
+    "The outline around the time you pick shows right when you click, instead of a second or two later",
+    "Start Game waits for Chess.com to switch to the time you just picked, so you don't get a game with the old one",
+    "Long song names fit when the window is narrow"
   ]
 }
