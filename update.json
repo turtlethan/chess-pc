@@ -1,10 +1,15 @@
 {
-  "version": "1.9.1",
-  "sha256": "dd2e69610a9c800e119e41abfac6bbb308218de31a98134a036b8f2b7281756d",
-  "size": 3377211,
+  "version": "1.10.0",
+  "sha256": "bf2226063abd5f90878818f6ed744aa4390c7ca3fb3ba76cc76d84d3f258525b",
+  "size": 3567074,
   "notes": [
-    "The outline around the time you pick shows right when you click, instead of a second or two later",
-    "Start Game waits for Chess.com to switch to the time you just picked, so you don't get a game with the old one",
-    "Long song names fit when the window is narrow"
+    "300 new turtles in 20 kinds of eggs. Play to earn the eggs or buy them with shells. You never get the same turtle twice",
+    "The Collection shows every egg, how close you are to the next one and your chances",
+    "21 new hats, like a frog, a jester, a samurai and a diamond crown",
+    "8 new trails like lightning, ghosts and comets, and all trails are drawn by hand",
+    "A new Season Pass page with a path of 30 levels",
+    "A bigger tour for new players, and a mini tour after updates with new features",
+    "Shells have their own symbol",
+    "The Ghost Turtle now needs a win with 0.1 seconds or less on your clock. If you already found it, you keep it"
   ]
 }
