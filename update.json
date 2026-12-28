@@ -1,11 +1,19 @@
 {
-  "version": "1.7.0",
-  "sha256": "3be5f78ecb34196b42841b9249a0823d29c0f0437f992740bb8e455d348cc2bb",
-  "size": 3353852,
+  "version": "1.8.0",
+  "sha256": "0063849c17a8106afc59d98b7a1588ded1c2071c6762eb2065d427b598b5ee05",
+  "size": 3370393,
   "notes": [
-    "Profile flair: animated name colors and picture frames that others with Chess.pc or Chess.mac see on your profile. Play to unlock all 14",
-    "Capture effects: taken pieces shatter, splash, bubble, spark or turn into ghosts. Off until you pick one",
-    "Clock styles: wooden, neon, retro digital, tournament and turtle shell",
-    "Eight new themes: Forest, Sunset, Royal, Cherry, Coffee, Arctic, Black and Gold, and Neon City"
+    "Profile banners: 8 animated backgrounds for your profile that others with Chess.pc or Chess.mac see. Play to unlock more",
+    "Challenge card: a picture with your turtle, ratings and a code to scan, plus a link that opens a game against you",
+    "Rating cards on profiles have their own colors, numbers that count up and graphs that draw themselves",
+    "Looking for a random opponent has its own radar animation",
+    "Check effect: the king's square glows red while it's in check. Off until you turn it on",
+    "The home page has animations: boards flip in, buttons pop up and the puzzle bar fills",
+    "Badges, your theme and friends on profiles move when they appear and when you point at them",
+    "Game history slides in: wins pop, losses shake and draws tip like a scale. Page Animations under Look in the settings turns it all off",
+    "Music lights: the media player glows in the colors of the album cover",
+    "Your picture frame now shows on your own profile too, not only to others",
+    "The turtle's sunglasses are dark again on the pictures you share",
+    "The paper plane only flies when you send a game to someone, not when you look for a random opponent"
   ]
 }
