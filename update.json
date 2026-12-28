@@ -1,9 +1,11 @@
 {
-  "version": "1.6.1",
-  "sha256": "3255fdb51a05d7cc8d13f11f5d3057738e0c8d19a911b68495cc14779d84e4a9",
-  "size": 3340865,
+  "version": "1.7.0",
+  "sha256": "3be5f78ecb34196b42841b9249a0823d29c0f0437f992740bb8e455d348cc2bb",
+  "size": 3353852,
   "notes": [
-    "Your turtle now shows in the streak menu instead of the flame",
-    "Click your turtle by the streak or in its menu and it does a full flip, without turning back halfway"
+    "Profile flair: animated name colors and picture frames that others with Chess.pc or Chess.mac see on your profile. Play to unlock all 14",
+    "Capture effects: taken pieces shatter, splash, bubble, spark or turn into ghosts. Off until you pick one",
+    "Clock styles: wooden, neon, retro digital, tournament and turtle shell",
+    "Eight new themes: Forest, Sunset, Royal, Cherry, Coffee, Arctic, Black and Gold, and Neon City"
   ]
 }
