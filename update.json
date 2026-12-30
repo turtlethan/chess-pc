@@ -1,15 +1,9 @@
 {
-  "version": "1.10.0",
-  "sha256": "bf2226063abd5f90878818f6ed744aa4390c7ca3fb3ba76cc76d84d3f258525b",
-  "size": 3567074,
+  "version": "1.11.0",
+  "sha256": "8b175046a196c5c36efc8104eaff4e0e353cc7259b00a8e43780436ceb52d879",
+  "size": 3570566,
   "notes": [
-    "300 new turtles in 20 kinds of eggs. Play to earn the eggs or buy them with shells. You never get the same turtle twice",
-    "The Collection shows every egg, how close you are to the next one and your chances",
-    "21 new hats, like a frog, a jester, a samurai and a diamond crown",
-    "8 new trails like lightning, ghosts and comets, and all trails are drawn by hand",
-    "A new Season Pass page with a path of 30 levels",
-    "A bigger tour for new players, and a mini tour after updates with new features",
-    "Shells have their own symbol",
-    "The Ghost Turtle now needs a win with 0.1 seconds or less on your clock. If you already found it, you keep it"
+    "See how many people use Chess.apps, at the top of About in the settings",
+    "Your username can be listed by the counter on the website. A card asks you first, and you can change it any time with Show My Name under Discord in the settings"
   ]
 }
