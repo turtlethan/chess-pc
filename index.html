@@ -17,6 +17,25 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Chess.pc","operatingSystem":"Windows 10, Windows 11","applicationCategory":"GameApplication","softwareVersion":"1.11.0","author":{"@type":"Person","name":"turtlethan"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
+<!--zoom--><style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+.zoomin::view-transition-group(root),.zoomout::view-transition-group(root){animation-duration:.8s}
+.zoomin::view-transition-old(root),.zoomin::view-transition-new(root),.zoomout::view-transition-old(root),.zoomout::view-transition-new(root){animation:.8s cubic-bezier(.65,0,.12,1) both;transform-origin:0 0;mix-blend-mode:normal;will-change:transform,opacity}
+.zoomin::view-transition-old(root){animation-name:z-near}.zoomin::view-transition-new(root){animation-name:z-grow,z-show;animation-timing-function:cubic-bezier(.65,0,.12,1),linear}
+.zoomout::view-transition-new(root){animation-name:z-far}.zoomout::view-transition-old(root){z-index:1;animation-name:z-shrink,z-hide;animation-timing-function:cubic-bezier(.65,0,.12,1),linear}
+@keyframes z-near{from{transform:translate(0px,0px) scale(1)}to{transform:translate(calc(var(--zx)*var(--zk)*-1px),calc(var(--zy)*var(--zk)*-1px)) scale(var(--zk))}}
+@keyframes z-far{from{transform:translate(calc(var(--zx)*var(--zk)*-1px),calc(var(--zy)*var(--zk)*-1px)) scale(var(--zk))}to{transform:translate(0px,0px) scale(1)}}
+@keyframes z-grow{from{transform:translate(calc(var(--zx)*1px),calc(var(--zy)*1px)) scale(calc(1/var(--zk)))}to{transform:translate(0px,0px) scale(1)}}
+@keyframes z-shrink{from{transform:translate(0px,0px) scale(1)}to{transform:translate(calc(var(--zx)*1px),calc(var(--zy)*1px)) scale(calc(1/var(--zk)))}}
+@keyframes z-show{0%,8%{opacity:0}46%,100%{opacity:1}}@keyframes z-hide{0%,54%{opacity:1}92%,100%{opacity:0}}
+.arrived .hero *{animation-delay:0s!important}.arrived .hero :is(h1,h1 *,p,.btn,small),.arrived .stage{animation:none!important}#deep{transition:opacity .9s}</style>
+<link rel="expect" href="#top" blocking="render">
+<script>
+// Opened from the Chess.apps page: this page grows out of the computer's screen there. The heavy sea waits until that has finished
+window.landed = new Promise(ok => { if (!('onpagereveal' in window)) return ok(); setTimeout(ok, 3000);
+  addEventListener('pagereveal', e => { let z = null; try { z = JSON.parse(sessionStorage.getItem('zoom')); sessionStorage.removeItem('zoom'); } catch {}
+    if (!e.viewTransition || !z || !(z.k > 1)) return ok(); const h = document.documentElement; for (const n of 'kxy') h.style.setProperty('--z' + n, z[n]); h.classList.add('zoomin', 'arrived');
+    e.viewTransition.finished.catch(() => {}).then(() => { h.classList.remove('zoomin'); ok(); }); }); });
+</script><!--/zoom-->
 <style>
 :root{--bg:#242622;--deep:#1a1c19;--panel:#2f322d;--line:#41453e;--text:#eef0e9;--dim:#b0b5a8;--green:#7fb557;--green-lo:#527c36;--sq-l:#dde2cd;--sq-d:#66915a;
 --head:ui-rounded,"SF Pro Rounded","Nunito",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -552,7 +571,7 @@ if (still) { while (ply < game.length) step(); }
 else (function loop() { setTimeout(() => { if (!document.hidden) step(); loop(); }, ply >= game.length ? 6800 : 1100); })();
 
 // The sea: a chessboard on the ocean floor, drawn live. It sleeps whenever sections cover it
-(() => {
+window.landed.then(() => {
   const cv = document.getElementById('deep'), gl = cv.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
   if (!gl) { cv.remove(); return; }
   const fs = `#version 300 es
@@ -577,6 +596,7 @@ float ring(vec2 p){float d=length(p-uC.xy)-uC.z*4.2;return exp(-d*d*5.)*exp(-uC.
 float map(vec3 p,out float id){
   vec2 c=floor(p.xz/2.),q=p.xz-c*2.-1.;float n=h(c+31.),e=1.-max(abs(q.x),abs(q.y))+.62;id=h(c+77.);
   if(n>.52||abs(c.x+.5)<1.)return e;
+  float bx=length(q)-.36;if(bx>.2||p.y>1.7)return min(e,max(bx,p.y-1.6));
   return min(e,piece(vec3(q.x,p.y-ring(c*2.+1.)*.45,q.y),fract(n*17.3)));}
 float caus(vec2 p){p*=2.1;vec2 i=p;for(int n=0;n<3;n++){float k=t*.55*(1.-.3*float(n));i=p+vec2(cos(k-i.x)+sin(k+i.y),sin(k-i.y)+cos(k+i.x));}
   float v=sin(i.x*1.3+t*.4)*sin(i.y*1.3-t*.3);return pow(1.-abs(v),5.);}
@@ -590,7 +610,7 @@ void main(){
   vec3 col=fog;float d=max(.6,rd.y<0.?(ro.y-1.75)/-rd.y:.6),id=0.,hit=0.,far=17.;
   float fl=rd.y<0.?-ro.y/rd.y:1e3;
   if(rd.y<.0||ro.y<1.45){
-    for(int i=0;i<60;i++){vec3 p=ro+rd*d;if(p.y>1.45&&rd.y>0.)break;float e=map(p,id);if(e<.0025*d){hit=1.;break;}d+=e*.92;if(d>min(far,fl))break;}}
+    for(int i=0;i<44;i++){vec3 p=ro+rd*d;if(p.y>1.45&&rd.y>0.)break;float e=map(p,id);if(e<.0025*d){hit=1.;break;}d+=e*.92;if(d>min(far,fl))break;}}
   if(hit>.5){
     vec3 p=ro+rd*d;float z;vec2 e=vec2(.004,0);float b=map(p,z);
     vec3 n=normalize(vec3(map(p+e.xyy,z)-b,map(p+e.yxy,z)-b,map(p+e.yyx,z)-b));
@@ -625,9 +645,9 @@ void main(){
   gl.useProgram(p);
   const [r, m, t, s, uI, uG, uC] = ['r', 'm', 't', 's', 'uI', 'uG', 'uC'].map(n => gl.getUniformLocation(p, n));
   let scale = 1, mx = 0, my = 0, tx = 0, ty = 0, last = 0, slow = 0, seen = 0, clock = 6, run = false, trip = 2, speed = 0, was = scrollY, begun = 0, hit = [0, 0, 9];
-  const intro = !still && scrollY < 80;
-  // At most about 1.3 million pixels, and fewer if this computer can't keep up
-  const size = () => { const w = innerWidth, h = innerHeight, k = Math.min(devicePixelRatio, 1.5, Math.sqrt(1.3e6 / (w * h))) * scale; cv.width = w * k; cv.height = h * k; gl.viewport(0, 0, cv.width, cv.height); };
+  const intro = !still && scrollY < 80 && !document.documentElement.classList.contains('arrived');
+  // At most about 0.7 million pixels, and fewer if this computer can't keep up
+  const size = () => { const w = innerWidth, h = innerHeight, k = Math.min(devicePixelRatio, 1.5, Math.sqrt(7e5 / (w * h))) * scale; cv.width = w * k; cv.height = h * k; gl.viewport(0, 0, cv.width, cv.height); };
   const draw = () => { gl.uniform2f(r, cv.width, cv.height); gl.uniform2f(m, mx, my); gl.uniform1f(t, clock); gl.uniform1f(uG, trip); gl.uniform3f(uC, ...hit); gl.uniform1f(uI, intro ? Math.pow(1 - Math.min(1, begun / 2600), 3) : 0); gl.uniform1f(s, Math.min(scrollY / innerHeight, 1)); gl.drawArrays(gl.TRIANGLES, 0, 3); };
   const frame = now => {
     if (!run) return;
@@ -646,7 +666,7 @@ void main(){
   document.querySelectorAll('.hero, .water, #download').forEach(e => look.observe(e));
   };
   ready();
-})();
+});
 
 // Turtles swimming past the opening. They stay behind the window, so the board is always clear
 if (!still) {
