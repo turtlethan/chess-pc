@@ -27,10 +27,10 @@
 @keyframes z-grow{from{transform:translate(calc(var(--zx)*1px),calc(var(--zy)*1px)) scale(calc(1/var(--zk)))}to{transform:translate(0px,0px) scale(1)}}
 @keyframes z-shrink{from{transform:translate(0px,0px) scale(1)}to{transform:translate(calc(var(--zx)*1px),calc(var(--zy)*1px)) scale(calc(1/var(--zk)))}}
 @keyframes z-show{0%,8%{opacity:0}46%,100%{opacity:1}}@keyframes z-hide{0%,54%{opacity:1}92%,100%{opacity:0}}
-.arrived .hero *{animation-delay:0s!important}.arrived .hero :is(h1,h1 *,p,.btn,small),.arrived .stage{animation:none!important}#deep{transition:opacity .9s}</style>
+.arrived .hero *{animation-delay:0s!important}.arrived .hero :is(h1,h1 *,p,.btn,small),.arrived .stage{animation:none!important}</style>
 <link rel="expect" href="#top" blocking="render">
 <script>
-// Opened from the Chess.apps page: this page grows out of the computer's screen there. The heavy sea waits until that has finished
+// Opened from the Chess.apps page: this page grows out of the computer's screen there.
 window.landed = new Promise(ok => { if (!('onpagereveal' in window)) return ok(); setTimeout(ok, 3000);
   addEventListener('pagereveal', e => { let z = null; try { z = JSON.parse(sessionStorage.getItem('zoom')); sessionStorage.removeItem('zoom'); } catch {}
     if (!e.viewTransition || !z || !(z.k > 1)) return ok(); const h = document.documentElement; for (const n of 'kxy') h.style.setProperty('--z' + n, z[n]); h.classList.add('zoomin', 'arrived');
@@ -233,10 +233,9 @@ html:not(.anim) .story div:not(:first-child),html:not(.anim) .skins div:not(:fir
 @media(max-width:860px){.hero,.row,.get{grid-template-columns:minmax(0,1fr);gap:40px}.hero{padding:24px 0 64px}.trio,.three{grid-template-columns:minmax(0,1fr)}section{padding:64px 0}.pond{height:270px}.sky .glowy{right:-30%}}
 @media(max-width:520px){.player .by,.win .tm,.demo .bars,.demo .of{display:none}.demo{padding:12px}.demo .player{font-size:11px;gap:7px}.demo .cover{width:26px;height:26px}.win{grid-template-columns:minmax(0,1fr);padding:12px}.moves{display:none}.side{flex-direction:row;justify-content:space-between}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.sea,.water .by2{display:none}}
-/* the sea: one WebGL scene behind the opening and the ending. Sections between them cover it */
+/* a quiet sea green behind the opening and the ending. Sections between them cover it */
 @property --t0{syntax:"<color>";inherits:true;initial-value:#c9ff8a}@property --t1{syntax:"<color>";inherits:true;initial-value:#4fc451}@property --t2{syntax:"<color>";inherits:true;initial-value:#12703c}@property --t3{syntax:"<color>";inherits:true;initial-value:#a9e07a}@property --t4{syntax:"<color>";inherits:true;initial-value:#6dff7a}
-html{background:linear-gradient(#1d4a45,#12211d 70%) fixed;scroll-padding-top:80px}body{background:none}
-#deep{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+html{background:linear-gradient(#33796c,#1c453e 55%,#142a25) fixed;scroll-padding-top:80px}body{background:none}
 section{background:var(--bg);padding:120px 0;margin-top:-1px;position:relative}.water{margin-top:-1px!important}.alt{background:var(--deep)}
 h2{font-size:clamp(2.2rem,4.6vw,3.9rem);letter-spacing:-.03em;line-height:1.02}
 nav{position:fixed;z-index:20;top:0;left:0;right:0;padding:12px max(20px,calc(50vw - 560px));transition:background .3s}
@@ -321,7 +320,7 @@ footer{background:var(--deep)}
 @media(max-width:860px){.pet>.wrap{padding-top:40px}}
 @media(prefers-reduced-motion:reduce){.tiles{display:none}}
 /* Chess.pc's own: Windows' buttons, notification and taskbar */
-.menu,.caps{flex:none;height:10px;fill:none;stroke:#dfe1d8;stroke-width:1}.menu{width:14px}.caps{width:74px;margin-left:12px}#deep{transition:opacity .6s}
+.menu,.caps{flex:none;height:10px;fill:none;stroke:#dfe1d8;stroke-width:1}.menu{width:14px}.caps{width:74px;margin-left:12px}
 .desk{display:flex;align-items:flex-end;padding:14px 14px 50px}.desk::before{inset:auto 0 0;height:36px;background:#0d1417d9}.desk .note{background:#2b2d2f;color:#f3f4ee;border-radius:9px;border:1px solid #ffffff1c}.desk::after{bottom:14px}
 .tray{display:flex;flex-direction:column;gap:7px}.mbar{background:#10161a;color:#eef0e9;padding:5px 12px}.mbar img{display:block;margin-right:auto}.mdrop{margin:0 34px 0 auto}
 .dsk{padding-bottom:6px}.dsk::before{content:"";position:absolute;inset:auto 0 0;height:32px;background:#0f1a26e6}.dsk u{position:relative;width:20px;height:20px;border-radius:5px}.dsk i{bottom:26px}
@@ -338,7 +337,6 @@ footer{background:var(--deep)}
 </style>
 </head>
 <body>
-<canvas id="deep" aria-hidden="true"></canvas>
 <nav><a class="brand" href="#"><img src="icon.png" alt="">Chess.pc</a><span class="links"><a href="https://discord.gg/kj8GUYFAET">Discord</a><a href="#download">Download</a></span><i class="trail" aria-hidden="true"></i><i class="racer" aria-hidden="true"></i></nav>
 <div class="wrap">
   <header class="hero">
@@ -569,104 +567,6 @@ function celebrate() {
 reset();
 if (still) { while (ply < game.length) step(); }
 else (function loop() { setTimeout(() => { if (!document.hidden) step(); loop(); }, ply >= game.length ? 6800 : 1100); })();
-
-// The sea: a chessboard on the ocean floor, drawn live. It sleeps whenever sections cover it
-window.landed.then(() => {
-  const cv = document.getElementById('deep'), gl = cv.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
-  if (!gl) { cv.remove(); return; }
-  const fs = `#version 300 es
-precision highp float; uniform vec2 r,m; uniform float t,s,uI,uG; uniform vec3 uC; out vec4 o;
-float h(vec2 p){p=fract(p*vec2(.1731,.3717));p+=dot(p,p+17.31);return fract(p.x*p.y*43.7);}
-float piece(vec3 q,float k){
-  float a=length(q.xz),H=k<.45?.5:k<.63?.62:k<.81?.74:.86;
-  float R=.10+.15*pow(clamp(1.-q.y/H,0.,1.),2.2);
-  float d=max(a-R,abs(q.y-H*.5)-H*.5)*.75;
-  d=min(d,length(vec2(max(a-.27,0.),max(abs(q.y-.05)-.02,0.)))-.045);
-  d=min(d,length(vec2(max(a-.19,0.),abs(q.y-.17)))-.03);
-  d=min(d,length(vec2(max(a-.13,0.),abs(q.y-H)))-.03);
-  if(k<.45)d=min(d,length(q-vec3(0,H+.14,0))-.165);
-  else if(k<.63){vec2 e=vec2(a-.17,abs(q.y-H-.13)-.1);float c=length(max(e,0.))+min(max(e.x,e.y),0.)-.02;
-    float g=min(abs(q.x),abs(q.z))-.045;c=max(c,-max(g,H+.15-q.y));c=max(c,-max(a-.1,H+.12-q.y));d=min(d,c*.8);}
-  else if(k<.81){vec3 e=(q-vec3(0,H+.17,0))/vec3(.14,.2,.14);d=min(d,(length(e)-1.)*.13);d=min(d,length(q-vec3(0,H+.4,0))-.045);}
-  else{float y=q.y-H-.13;d=min(d,max(a-(.13+y*.45),abs(y)-.12)*.85);
-    if(k<.9)d=min(d,length(q-vec3(0,H+.3,0))-.065);
-    else{vec3 c=abs(q-vec3(0,H+.37,0));d=min(d,min(max(c.x-.03,max(c.y-.13,c.z-.03)),max(c.x-.1,max(abs(c.y-.02)-.03,c.z-.03))));}}
-  return d;}
-float ring(vec2 p){float d=length(p-uC.xy)-uC.z*4.2;return exp(-d*d*5.)*exp(-uC.z*1.1);}
-float map(vec3 p,out float id){
-  vec2 c=floor(p.xz/2.),q=p.xz-c*2.-1.;float n=h(c+31.),e=1.-max(abs(q.x),abs(q.y))+.62;id=h(c+77.);
-  if(n>.52||abs(c.x+.5)<1.)return e;
-  float bx=length(q)-.36;if(bx>.2||p.y>1.7)return min(e,max(bx,p.y-1.6));
-  return min(e,piece(vec3(q.x,p.y-ring(c*2.+1.)*.45,q.y),fract(n*17.3)));}
-float caus(vec2 p){p*=2.1;vec2 i=p;for(int n=0;n<3;n++){float k=t*.55*(1.-.3*float(n));i=p+vec2(cos(k-i.x)+sin(k+i.y),sin(k-i.y)+cos(k+i.x));}
-  float v=sin(i.x*1.3+t*.4)*sin(i.y*1.3-t*.3);return pow(1.-abs(v),5.);}
-void main(){
-  vec2 u=(gl_FragCoord.xy-.5*r)/r.y;
-  vec3 ro=vec3(m.x*.35,1.5-s*.5+uI*5.5,uG),rd=normalize(vec3(u.x+m.x*.05,u.y-.03+m.y*.03,1.05));
-  float pa=uI*.95,ca=cos(pa),sa=sin(pa);rd.yz=vec2(rd.y*ca-rd.z*sa,rd.z*ca+rd.y*sa);float ro2=uI*.5;rd.xz=vec2(rd.x*cos(ro2)-rd.z*sin(ro2),rd.z*cos(ro2)+rd.x*sin(ro2));
-  float ray=0.,an=(u.x-.12)/(1.35-u.y);
-  ray=pow(.5+.5*sin(an*19.+t*.23),3.)*.55+pow(.5+.5*sin(an*37.-t*.31),4.)*.45;
-  vec3 fog=mix(vec3(.045,.13,.115),vec3(.12,.40,.36),smoothstep(-.35,.75,u.y+.12*(1.-abs(u.x))));
-  vec3 col=fog;float d=max(.6,rd.y<0.?(ro.y-1.75)/-rd.y:.6),id=0.,hit=0.,far=17.;
-  float fl=rd.y<0.?-ro.y/rd.y:1e3;
-  if(rd.y<.0||ro.y<1.45){
-    for(int i=0;i<44;i++){vec3 p=ro+rd*d;if(p.y>1.45&&rd.y>0.)break;float e=map(p,id);if(e<.0025*d){hit=1.;break;}d+=e*.92;if(d>min(far,fl))break;}}
-  if(hit>.5){
-    vec3 p=ro+rd*d;float z;vec2 e=vec2(.004,0);float b=map(p,z);
-    vec3 n=normalize(vec3(map(p+e.xyy,z)-b,map(p+e.yxy,z)-b,map(p+e.yyx,z)-b));
-    vec3 c=id<.5?vec3(.90,.92,.82):vec3(.10,.15,.12);
-    float l=.32+.68*max(dot(n,normalize(vec3(.35,.85,-.45))),0.),f=pow(1.-max(dot(n,-rd),0.),3.);
-    col=c*l+caus(p.xz+p.y*.6)*.32*max(n.y+.35,0.)*vec3(.7,1.,.75)+f*vec3(.28,.62,.48)+pow(max(dot(reflect(rd,n),normalize(vec3(.2,.9,-.3))),0.),26.)*.55;
-    col*=.55+.45*smoothstep(0.,.35,p.y);col=mix(fog,col,exp(-d*d*.0125));
-  }else if(fl<30.){
-    vec3 p=ro+rd*fl;float rg=ring(p.xz);p.xz-=normalize(p.xz-uC.xy+1e-4)*rg*.22;vec2 w=max(abs(dFdx(p.xz)),abs(dFdy(p.xz)))+.004;w=min(w,vec2(4.));
-    vec2 i=2.*(abs(fract((p.xz-.5*w)*.5)-.5)-abs(fract((p.xz+.5*w)*.5)-.5))/w;
-    float k=clamp(.5-.5*i.x*i.y,0.,1.);float z;
-    vec3 c=mix(vec3(.25,.42,.22),vec3(.74,.80,.66),k);
-    float sh=smoothstep(-.05,.55,map(vec3(p.x+.12,.12,p.z-.1),z));
-    c*=.35+.45*sh;c+=caus(p.xz)*.34*vec3(.65,1.,.7)*(.4+.6*sh);
-    vec2 q=p.xz-ro.xz-vec2(m.x*5.,4.5+m.y*2.5);c*=.8+.75*exp(-dot(q,q)*.13);
-    c+=rg*vec3(.35,.9,.55);col=mix(fog,c,exp(-fl*fl*.0125));
-  }
-  col+=ray*vec3(.10,.24,.18)*smoothstep(-.35,.6,u.y);
-  col*=1.-.32*dot(u*.8,u*.8);
-  col=mix(col,vec3(.62,.95,.85),uI*uI*.55);
-  col+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9,78.2)))*43758.5)-.5)/255.;
-  o=vec4(col,1);}`;
-  const p = gl.createProgram();
-  for (const [k, src] of [[gl.VERTEX_SHADER, '#version 300 es\nvoid main(){vec2 p=vec2(gl_VertexID==1?3:-1,gl_VertexID==2?3:-1);gl_Position=vec4(p,0,1);}'], [gl.FRAGMENT_SHADER, fs]]) { const x = gl.createShader(k); gl.shaderSource(x, src); gl.compileShader(x); gl.attachShader(p, x); }
-  gl.linkProgram(p);
-  // Windows can need seconds to build the scene. The page stays smooth meanwhile, and the sea fades in when it's ready
-  const later = gl.getExtension('KHR_parallel_shader_compile'); cv.style.opacity = 0;
-  const ready = () => { if (later && !gl.getProgramParameter(p, later.COMPLETION_STATUS_KHR)) return setTimeout(ready, 60);
-    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(p), gl.getAttachedShaders(p).map(x => gl.getShaderInfoLog(x)).join('')); cv.remove(); return; }
-    begin(); cv.style.opacity = 1; };
-  const begin = () => {
-  gl.useProgram(p);
-  const [r, m, t, s, uI, uG, uC] = ['r', 'm', 't', 's', 'uI', 'uG', 'uC'].map(n => gl.getUniformLocation(p, n));
-  let scale = 1, mx = 0, my = 0, tx = 0, ty = 0, last = 0, slow = 0, seen = 0, clock = 6, run = false, trip = 2, speed = 0, was = scrollY, begun = 0, hit = [0, 0, 9];
-  const intro = !still && scrollY < 80 && !document.documentElement.classList.contains('arrived');
-  // At most about 0.7 million pixels, and fewer if this computer can't keep up
-  const size = () => { const w = innerWidth, h = innerHeight, k = Math.min(devicePixelRatio, 1.5, Math.sqrt(7e5 / (w * h))) * scale; cv.width = w * k; cv.height = h * k; gl.viewport(0, 0, cv.width, cv.height); };
-  const draw = () => { gl.uniform2f(r, cv.width, cv.height); gl.uniform2f(m, mx, my); gl.uniform1f(t, clock); gl.uniform1f(uG, trip); gl.uniform3f(uC, ...hit); gl.uniform1f(uI, intro ? Math.pow(1 - Math.min(1, begun / 2600), 3) : 0); gl.uniform1f(s, Math.min(scrollY / innerHeight, 1)); gl.drawArrays(gl.TRIANGLES, 0, 3); };
-  const frame = now => {
-    if (!run) return;
-    const dt = Math.max(0, Math.min(now - last, 100)); last = now; clock += dt / 1000; begun += Math.min(dt, 34); hit[2] += dt / 1000;
-    speed += (Math.max(-9, Math.min(9, (scrollY - was) * .16)) - speed) * .09; was = scrollY; trip += dt / 1000 * (.32 + speed); mx += (tx - mx) * .05; my += (ty - my) * .05;
-    if (++seen > 20) { slow = slow * .95 + dt * .05; if (slow > 21 && scale > .4) { scale *= .75; slow = 8; seen = 0; size(); } }
-    draw(); requestAnimationFrame(frame);
-  };
-  size(); draw(); addEventListener('resize', () => { size(); draw(); });
-  if (still) { addEventListener('scroll', draw, { passive: true }); return; }
-  addEventListener('pointermove', e => { tx = e.clientX / innerWidth * 2 - 1; ty = 1 - e.clientY / innerHeight * 2; }, { passive: true });
-  // A tap on the sea sends a ring across the board, and the pieces hop as it passes
-  window.pulse = (px, py) => { const h = innerHeight, x = (px - innerWidth / 2) / h, y = (h / 2 - py) / h, dy = y - .03 + my * .03, ey = 1.5 - Math.min(scrollY / h, 1) * .5, k = dy < -.09 ? ey / -dy : 9; hit = [mx * .35 + (x + mx * .05) * k, trip + 1.05 * k, 0]; };
-  addEventListener('click', e => { if (run && !e.target.closest('a,button,.card,.win,.get,section:not(#download)')) pulse(e.clientX, e.clientY); });
-  const open = new Set(), look = new IntersectionObserver(es => { es.forEach(e => open[e.isIntersecting ? 'add' : 'delete'](e.target)); const on = open.size > 0; if (on && !run) { run = true; seen = 0; last = performance.now(); requestAnimationFrame(frame); } run = on; });
-  document.querySelectorAll('.hero, .water, #download').forEach(e => look.observe(e));
-  };
-  ready();
-});
 
 // Turtles swimming past the opening. They stay behind the window, so the board is always clear
 if (!still) {
