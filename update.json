@@ -1,10 +1,9 @@
 {
-  "version": "1.12.0",
-  "sha256": "77a3cd9e816ad736b617aa1fad0394326b16b53b9ac494a52336d7f38d0d3774",
-  "size": 3575378,
+  "version": "1.13.0",
+  "sha256": "e2fc864034dae117235c9ba73f50daf51da8345664719dfba7da1db60d8f844f",
+  "size": 3586274,
   "notes": [
-    "Song changes are animated: the album cover spins like a coin, the old title flies out and the new one lands letter by letter while the cover's colors sweep across the bar. During a game it stays small",
-    "A friend who changed their username no longer gives two online alerts",
-    "The number of people who use the apps is shown once there are 1,000"
+    "A new opening: your turtle dives onto a chess board, a wave of color runs over the squares, the letters of the logo whirl into place and the turtle flips up onto them. Then the board falls apart and the page is there. A click skips it",
+    "Updates need no click: new versions download in the background and are installed after you close Chess.pc"
   ]
 }
